@@ -15,11 +15,11 @@ class User{
     string password;
     //this is info that cant be accessed from the outside.
     
-    public:
+    public: 
     User(const string& uname, const string& pwd) {
         username = uname;
         password = pwd;
-    }
+    } //making a condition for what a person enters for a username and password.
     bool login(const  string& enterUser, const string& enterPass) const {
         return (enterUser == username) && (enterPass == password);
     }
@@ -39,7 +39,7 @@ class BankAccount {
         balance += amount;
         cout << "Deposited $" << amount << ",  Balance: $" << balance << endl;
     }
-    
+    // if the amount is more then the balance it will deny the withdrawl and give a message saying bbalance insufficient.
     void withdraw(double amount) {
         if(amount <= balance) {
             balance -= amount;
@@ -58,7 +58,8 @@ class BankAccount {
 
 
 int main() {
-    
+
+    //you enter a username and password for every user. Then run an if statement to check if the Uname and Pass matches.
 User user1("Person", "password123");
 
 if(user1.login("Person", "password123")){
@@ -67,7 +68,7 @@ if(user1.login("Person", "password123")){
 else {
     cout << "username or password incorrect." << endl;
 }
-
+//Here I updated the password and copied the if else statement above to test if the else statement runs.
 user1.updatePass("newpass123");
 
 if(user1.login("Person", "password123")){
@@ -78,7 +79,7 @@ else {
 }
 
 
-
+// examples of adding money, taking out money, and going over the avaliable balance.
 BankAccount act;
 act.deposit(100.00);
 act.withdraw(50.00);
